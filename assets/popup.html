@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<style>
+:root{color-scheme:dark;font-family:Roboto,Arial,sans-serif;color:#f1f5f9;background:#101e30}*{box-sizing:border-box}body{margin:0;padding:24px;overflow:auto}h1{font-size:clamp(18px,4vw,36px);margin:0 0 12px;font-weight:500}p{margin:6px 0;color:#a9bed0}.stats{display:flex;gap:30px;flex-wrap:wrap}.value{font-size:clamp(28px,7vw,72px);font-weight:300;color:#75d8f5}.label{font-size:15px;color:#a9bed0}.warm{color:#ff956d}.chart{width:100%;height:150px;margin-top:16px}.events{display:flex;gap:20px;flex-wrap:wrap}.event{background:#1a2d43;border-radius:12px;padding:12px 18px;flex:1;min-width:140px}.event strong{display:block;font-size:24px;margin:6px 0}.muted{font-size:12px;color:#91a6bb}.axis{display:flex;justify-content:space-between;font-size:12px;color:#91a6bb}
+</style></head><body><main id="content"></main><script>
+const root=document.getElementById('content');
+const escapeText=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const numeric=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))?Number(v):null;
+const value=(v,unit='')=>numeric(v)===null?'—':Number(v).toLocaleString(undefined,{maximumFractionDigits:1})+unit;
+const time=v=>{const d=new Date(v);return Number.isFinite(+d)?d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'}):'—';};
+let pending={},serial=0,current=0;
+window.historyResult=(id,rows,error)=>{const p=pending[id];delete pending[id];if(p)error?p.reject(Error(error)):p.resolve(rows);};
+function history(entity,start,end){const id=++serial;return new Promise((resolve,reject)=>{pending[id]={resolve,reject};KSVisuals.history(id,start.toISOString(),end.toISOString(),entity);setTimeout(()=>{if(pending[id]){delete pending[id];reject(Error('History unavailable'));}},30000);});}
+function chart(points,start,end){
+ const valid=points.filter(p=>Number.isFinite(p[0])&&numeric(p[1])!==null&&p[0]>=start&&p[0]<=end);
+ if(valid.length<2)return '<p class="muted">No recent history available</p>';
+ const ys=valid.map(p=>+p[1]),min=Math.min(...ys)-.5,max=Math.max(...ys)+.5;
+ const poly=valid.map(([x,y])=>`${((x-start)/(end-start)*960+20).toFixed(1)},${(130-(y-min)/(max-min)*110).toFixed(1)}`).join(' ');
+ return `<svg class="chart" viewBox="0 0 1000 150" preserveAspectRatio="none" role="img" aria-label="Historical readings"><path d="M20 130H980" fill="none" stroke="#38506a"/><polyline points="${poly}" fill="none" stroke="#75d8f5" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="axis"><span>${escapeText(time(start))}</span><span>${escapeText(time(end))}</span></div>`;
+}
+window.showData=async data=>{
+ const turn=++current,states=data.states||{};
+ if(data.kind==='temperature'){
+  const state=states[data.entity]||{},a=state.attributes||{},available=!['unavailable','unknown',undefined].includes(state.state);
+  const currentTemp=available?a.current_temperature:null,target=available?a.temperature:null;
+  root.innerHTML=`<h1>${escapeText(data.title||a.friendly_name||'Room temperature')}</h1><div class="stats"><section><div class="label">Room temperature</div><div class="value">${value(currentTemp,'°')}</div></section><section><div class="label">Target</div><div class="value">${value(target,'°')}</div></section><section><div class="label">Heating</div><p class="${a.hvac_action==='heating'?'warm':''}">${escapeText(available?(a.hvac_action||state.state):'Unavailable')}</p></section></div><div id="history"><p class="muted">Loading temperature history…</p></div>`;
+  const end=new Date(),start=new Date(+end-12*3600000);
+  try{const rows=await history(data.entity,start,end);if(turn!==current)return;const samples=(rows||[]).flat().filter(r=>r.entity_id===data.entity).map(r=>[Date.parse(r.last_updated||r.last_changed),numeric(r.attributes?.current_temperature)]);document.getElementById('history').innerHTML=chart(samples,+start,+end);}catch(e){if(turn===current)document.getElementById('history').innerHTML='<p class="muted">Temperature history unavailable</p>';}
+ }
+};
+</script></body></html>

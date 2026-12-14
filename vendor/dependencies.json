@@ -1,0 +1,27 @@
+[
+  {
+    "file": "jcifs-ng-2.1.10.jar",
+    "url": "https://repo.maven.apache.org/maven2/eu/agno3/jcifs/jcifs-ng/2.1.10/jcifs-ng-2.1.10.jar",
+    "sha256": "1940332a416644b3b464335d0e0fb12530fb2c1e4cfb57e7d3339b46b2f0af48"
+  },
+  {
+    "file": "jcifs-ng-2.1.10-sources.jar",
+    "url": "https://repo.maven.apache.org/maven2/eu/agno3/jcifs/jcifs-ng/2.1.10/jcifs-ng-2.1.10-sources.jar",
+    "sha256": "e7f26c110e905a40cb12f5ae3151b2427fbd0b153e0edbfc6cf3ac922b66ca4a"
+  },
+  {
+    "file": "slf4j-api-1.7.36.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar",
+    "sha256": "d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0"
+  },
+  {
+    "file": "slf4j-nop-1.7.36.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-nop/1.7.36/slf4j-nop-1.7.36.jar",
+    "sha256": "c214958b07816cb4412b30c7bdbd4308ffdc6ba2a83767b8f3a9229cbd9274d6"
+  },
+  {
+    "file": "bcprov-jdk18on-1.81.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.81/bcprov-jdk18on-1.81.jar",
+    "sha256": "249f396412b0c0ce67f25c8197da757b241b8be3ec4199386c00704a2457459b"
+  }
+]

@@ -1,0 +1,755 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "ks-amazon-extras",
+  "name": "Kiosk Satellite Amazon Extras",
+  "version": "1.3.31",
+  "minAndroidSdk": 26,
+  "minAppVersion": "2026.10.42",
+  "entryClass": "io.github.baileyboy0304.ksextras.AmazonExtras",
+  "description": "Clock, activity indicators, external Assist replies, dashboard overlays and remote quick controls for Fire TV and Echo Dot-paired displays.",
+  "author": "baileyboy0304",
+  "license": "Apache-2.0",
+  "capabilities": [
+    "overlay",
+    "entities",
+    "host.read",
+    "ha",
+    "voice.text",
+    "host.control"
+  ],
+  "settings": [
+    {
+      "key": "deviceType",
+      "type": "select",
+      "title": "Device type",
+      "default": "Echo Dot",
+      "group": "Device",
+      "options": [
+        "Echo Dot",
+        "FireTV"
+      ],
+      "description": "Echo Dot: install on the KS display paired with the Dot. FireTV: install on the Fire TV running KS and Cube Assist."
+    },
+    {
+      "key": "pickerTitle",
+      "type": "string",
+      "title": "Picker title",
+      "default": "Quick controls",
+      "group": "Quick controls",
+      "description": "Heading shown above the dashboard and control tiles.",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      }
+    },
+    {
+      "key": "pickerTiles",
+      "type": "list",
+      "title": "Picker tiles",
+      "addTitle": "Add tile",
+      "maxItems": 16,
+      "default": [],
+      "group": "Quick controls",
+      "description": "Up to 16 scrolling tiles. Light: Up/Down dims by 10%. Heating: Up/Down chooses a boost for 1\u20135 devices; OK applies it. Save and load pickers below.",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      },
+      "row": {
+        "title": "label",
+        "subtitle": "kind",
+        "icon": "icon"
+      },
+      "fields": [
+        {
+          "key": "label",
+          "type": "string",
+          "title": "Tile label",
+          "required": true
+        },
+        {
+          "key": "kind",
+          "type": "select",
+          "title": "Tile type",
+          "default": "Dashboard",
+          "options": [
+            "Dashboard",
+            "Light",
+            "Device",
+            "Heating",
+            "Where is"
+          ]
+        },
+        {
+          "key": "dashboard",
+          "type": "dashboard",
+          "title": "Dashboard and view",
+          "required": true,
+          "visibleWhen": {
+            "key": "kind",
+            "equals": "Dashboard"
+          }
+        },
+        {
+          "key": "lightEntity",
+          "type": "string",
+          "title": "Light or lamp switch",
+          "choices": "plugin",
+          "required": true,
+          "emptyText": "Refresh to find lights and switches in Home Assistant.",
+          "visibleWhen": {
+            "key": "kind",
+            "equals": "Light"
+          }
+        },
+        {
+          "key": "lightAction",
+          "type": "select",
+          "title": "Light action",
+          "default": "Toggle",
+          "options": [
+            "Toggle",
+            "On",
+            "Off"
+          ],
+          "visibleWhen": {
+            "key": "kind",
+            "equals": "Light"
+          }
+        },
+        {
+          "key": "heatingRooms",
+          "type": "list",
+          "title": "Heating devices (1 to 5)",
+          "addTitle": "Add room",
+          "maxItems": 5,
+          "default": [],
+          "row": {
+            "title": "entity"
+          },
+          "visibleWhen": {
+            "key": "kind",
+            "equals": "Heating"
+          },
+          "fields": [
+            {
+              "key": "entity",
+              "type": "string",
+              "title": "Room",
+              "choices": "plugin",
+              "required": true
+            }
+          ],
+          "description": "Add every thermostat controlled by this tile here. This list is the complete heating group.",
+          "minItems": 1
+        },
+        {
+          "key": "heatAction",
+          "type": "select",
+          "title": "Heating action",
+          "default": "Boost",
+          "options": [
+            "Boost",
+            "Cancel boost"
+          ],
+          "visibleWhen": {
+            "key": "kind",
+            "equals": "Heating"
+          }
+        },
+        {
+          "key": "boostMinutes",
+          "type": "select",
+          "title": "Initial boost duration (minutes)",
+          "default": "60",
+          "options": [
+            "30",
+            "60",
+            "120",
+            "180"
+          ],
+          "visibleWhen": {
+            "key": "kind",
+            "equals": "Heating"
+          }
+        },
+        {
+          "key": "deviceEntity",
+          "type": "string",
+          "title": "Device switch",
+          "choices": "plugin",
+          "required": true,
+          "visibleWhen": {
+            "key": "kind",
+            "equals": "Device"
+          }
+        },
+        {
+          "key": "deviceAction",
+          "type": "select",
+          "title": "Device action",
+          "default": "Toggle",
+          "options": [
+            "Toggle",
+            "On",
+            "Off"
+          ],
+          "visibleWhen": {
+            "key": "kind",
+            "equals": "Device"
+          }
+        },
+        {
+          "key": "personEntity",
+          "type": "string",
+          "title": "Person",
+          "choices": "plugin",
+          "required": true,
+          "visibleWhen": {
+            "key": "kind",
+            "equals": "Where is"
+          }
+        },
+        {
+          "key": "mapDashboard",
+          "type": "dashboard",
+          "title": "Where is dashboard",
+          "default": "kiosk-satellite/where-is",
+          "required": true,
+          "visibleWhen": {
+            "key": "kind",
+            "equals": "Where is"
+          }
+        },
+        {
+          "key": "icon",
+          "type": "icon",
+          "title": "Icon",
+          "default": "mdi:view-dashboard"
+        }
+      ]
+    },
+    {
+      "key": "pickerStorageMethod",
+      "type": "select",
+      "title": "Picker storage add-on",
+      "default": "File Editor",
+      "group": "Quick controls",
+      "options": [
+        "File Editor",
+        "Samba"
+      ],
+      "description": "Install and start File Editor or Samba share in Home Assistant, then select it here. Picker files are saved in www/ks-quick-controls using each device name.",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      }
+    },
+    {
+      "key": "pickerSaveFilename",
+      "type": "string",
+      "title": "Filename",
+      "choices": "plugin",
+      "default": "",
+      "group": "Save picker",
+      "description": "Destination file, based on this unit\u2019s device name.",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      }
+    },
+    {
+      "key": "pickerSavedConfig",
+      "type": "string",
+      "title": "Load picker",
+      "choices": "plugin",
+      "default": "",
+      "emptyText": "Refresh to list saved pickers in Home Assistant.",
+      "description": "Open this list to choose a saved configuration from Home Assistant. Then confirm the load below.",
+      "group": "Load picker",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      }
+    },
+    {
+      "key": "pickerTransferEnabled",
+      "type": "boolean",
+      "title": "Enable separate import/export page",
+      "default": false,
+      "group": "Advanced picker file transfer",
+      "description": "Optional browser file downloads/uploads on port 2326. Normal Save picker and Load picker work directly in Quick controls.",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      }
+    },
+    {
+      "key": "dashboardPresentation",
+      "type": "select",
+      "title": "Dashboard presentation",
+      "default": "Auto",
+      "group": "Display",
+      "options": [
+        "Auto",
+        "Display only",
+        "Interactive"
+      ],
+      "description": "Auto hides marked action controls on Fire TV and keeps them on Dot-paired displays. Views can override this. Embedded apps must support the presentation contract; this does not enable remote input on overlays."
+    },
+    {
+      "key": "satellite",
+      "type": "entity",
+      "title": "Assist microphone",
+      "default": "",
+      "group": "Device",
+      "description": "Choose the HA assist_satellite entity. Its device ID, assistant selector and native speaker are discovered automatically."
+    },
+    {
+      "key": "displayEntity",
+      "type": "entity",
+      "title": "Display identity (optional)",
+      "default": "",
+      "group": "Device",
+      "description": "Optional direct target for this screen. Select an entity from this Kiosk Satellite device, for example its battery sensor, then use that entity as the target in a ks_visual_popup event. Voice requests normally target the Assist microphone."
+    },
+    {
+      "key": "externalAssistEnabled",
+      "type": "boolean",
+      "title": "Display Assist responses",
+      "default": true,
+      "group": "Assist"
+    },
+    {
+      "key": "speechTextEnabled",
+      "type": "boolean",
+      "title": "Show speech text",
+      "default": true,
+      "group": "Assist",
+      "description": "Show recognised requests and spoken-answer text in a separate popup. Turn off to keep spoken audio and dashboard visuals without text over the screen."
+    },
+    {
+      "key": "speechSeconds",
+      "type": "number",
+      "title": "Speech popup timeout",
+      "default": 20,
+      "group": "Assist",
+      "min": 0,
+      "max": 300,
+      "step": 1,
+      "description": "Seconds; 0 keeps the popup open."
+    },
+    {
+      "key": "externalReplyAudio",
+      "type": "boolean",
+      "title": "Assist replies on this display",
+      "default": false,
+      "group": "Audio",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "Echo Dot"
+      },
+      "description": "Keep the Dot silent separately. Plays replies on this display with music ducking from the listening event."
+    },
+    {
+      "key": "fireTvAssistAudio",
+      "type": "boolean",
+      "title": "Audio handled by FireTV Assist",
+      "default": false,
+      "group": "FireTV Assist audio",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      },
+      "description": "YES: follow FireTV Assist audio ownership and read its TV state/evidence. Set Auto / Cube speaker / TV in Assist. KS never replays external speech on FireTV. NO leaves native device audio configuration in charge and stops following Assist routing status. Keep local KS Sendspin off when Assist supplies music."
+    },
+    {
+      "key": "assistTvStateEntity",
+      "type": "entity",
+      "title": "Detected TV state (optional override)",
+      "default": "",
+      "group": "FireTV Assist audio",
+      "visibleWhen": {
+        "key": "fireTvAssistAudio",
+        "equals": true
+      },
+      "description": "Leave empty to discover the Detected TV state sensor on the selected Assist microphone device. On / Off are used as reported; missing, unavailable or other states remain Unknown."
+    },
+    {
+      "key": "externalReplyVolume",
+      "type": "number",
+      "title": "Reply volume",
+      "default": 75,
+      "group": "Audio",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "description": "Percentage of this device hardware volume.",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "Echo Dot"
+      }
+    },
+    {
+      "key": "externalDuckPercent",
+      "type": "number",
+      "title": "Music level during Assist",
+      "default": 25,
+      "group": "Audio",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "description": "Percentage of the previous KS media level. Fire TV apps additionally receive an Android audio-focus duck request; app support varies.",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "Echo Dot"
+      }
+    },
+    {
+      "key": "clockEnabled",
+      "type": "boolean",
+      "title": "Show clock",
+      "default": true,
+      "group": "Clock"
+    },
+    {
+      "key": "clock24h",
+      "type": "boolean",
+      "title": "24-hour clock",
+      "default": true,
+      "group": "Clock"
+    },
+    {
+      "key": "clockSize",
+      "type": "select",
+      "title": "Clock size",
+      "default": "Medium",
+      "group": "Clock",
+      "options": [
+        "Small",
+        "Medium",
+        "Large"
+      ],
+      "description": "Scales the time, activity icons and background together. Small: quarter size; Medium: half size; Large: original size."
+    },
+    {
+      "key": "activityIndicators",
+      "type": "list",
+      "title": "Activity indicators",
+      "default": [],
+      "group": "Activity indicators",
+      "maxItems": 3,
+      "addTitle": "Add indicator",
+      "row": {
+        "title": "entity",
+        "icon": "icon"
+      },
+      "description": "Up to three icons left of the clock. Unknown states are dim grey. Binary entities are recommended; numeric sensors above zero also count as on.",
+      "fields": [
+        {
+          "key": "entity",
+          "type": "entity",
+          "title": "Binary entity",
+          "required": true
+        },
+        {
+          "key": "icon",
+          "type": "icon",
+          "title": "Icon",
+          "default": "mdi:circle"
+        },
+        {
+          "key": "onColor",
+          "type": "color",
+          "title": "On colour",
+          "default": "#FF4242"
+        },
+        {
+          "key": "offColor",
+          "type": "color",
+          "title": "Off colour",
+          "default": "#607080"
+        }
+      ]
+    },
+    {
+      "key": "preventSleep",
+      "type": "boolean",
+      "title": "Prevent Fire TV sleep",
+      "default": false,
+      "group": "Display",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      },
+      "description": "Holds a display wake lock while the plugin runs. Some Fire OS builds still apply system idle timers: see Sleep protection below and the ADB setup guide. Device timeout changes persist independently of this switch. Explicit power-off remains available."
+    },
+    {
+      "key": "runInBackground",
+      "type": "boolean",
+      "title": "Run KS in background",
+      "default": true,
+      "group": "Display",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      },
+      "description": "Return to the previous TV app after initialization. Requires Android display-over-other-apps permission."
+    },
+    {
+      "key": "homeDashboard",
+      "type": "dashboard",
+      "title": "Home dashboard",
+      "default": "",
+      "group": "Display",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "Echo Dot"
+      }
+    },
+    {
+      "key": "musicDisplay",
+      "type": "select",
+      "title": "Music display",
+      "default": "Custom dashboard",
+      "group": "Music display",
+      "options": [
+        "Custom dashboard",
+        "Native KS",
+        "Off"
+      ],
+      "description": "Custom dashboard opens your chosen Home Assistant music view over TV apps. Native KS opens the full-screen KS Now Playing interface. Off keeps music playback without an automatic music screen.",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      }
+    },
+    {
+      "key": "musicEntity",
+      "type": "entity",
+      "title": "Music playback entity",
+      "default": "",
+      "group": "Music display",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      },
+      "description": "The HA entity of the same Music Assistant player/group selected in KS Media Player. Used for pause/stop/unavailable state; never controls audio."
+    },
+    {
+      "key": "musicDashboard",
+      "type": "dashboard",
+      "title": "Music dashboard",
+      "default": "",
+      "group": "Music display",
+      "visibleWhen": {
+        "key": "musicDisplay",
+        "equals": "Custom dashboard"
+      },
+      "description": "Automatically shown while music plays and Assist reports TV On. Returns after speech or temporary popups close; no music-screen automation needed."
+    },
+    {
+      "key": "musicStopSeconds",
+      "type": "number",
+      "title": "Close music display after stopping",
+      "default": 30,
+      "min": 0,
+      "max": 3600,
+      "step": 1,
+      "group": "Music display",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      },
+      "description": "Seconds after playback stops or pauses. Zero disables automatic close on stop. TV Off or Unknown still hides it."
+    },
+    {
+      "key": "preloadDashboard",
+      "type": "dashboard",
+      "title": "Keep dashboard ready",
+      "default": "",
+      "group": "Display",
+      "description": "Keep this HA view loaded between popups to avoid repeated HA startup. Choose a light view, such as weather, without continuous camera streams."
+    },
+    {
+      "key": "temperatureDashboard",
+      "type": "string",
+      "title": "Room temperature dashboard",
+      "default": "kiosk-satellite/thermostat",
+      "description": "One HA view accepting a room or entity in the popup data. Legacy temperature events use this view.",
+      "group": "Display"
+    },
+    {
+      "key": "imageDashboard",
+      "type": "string",
+      "title": "Image dashboard",
+      "default": "kiosk-satellite/image",
+      "description": "HA view accepting an image URL and title. Legacy image events use this view.",
+      "group": "Display"
+    },
+    {
+      "key": "tvDashboard",
+      "type": "string",
+      "title": "TV dashboard route",
+      "default": "kiosk-satellite/tv",
+      "description": "Touch-display TV route: opens the native KS app launcher on Echo Dot/Portal displays. Fire TV ignores this route and uses its own Home screen.",
+      "group": "Display"
+    },
+    {
+      "key": "musicCloseImmediately",
+      "type": "boolean",
+      "title": "Close music display immediately",
+      "default": false,
+      "group": "Music display",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      },
+      "description": "Hide the music overlay as soon as playback stops or pauses. Overrides the close delay; does not stop audio or close other dashboards."
+    },
+    {
+      "key": "haOverlayRecovery",
+      "type": "boolean",
+      "title": "Recover overlays through Home Assistant",
+      "default": false,
+      "group": "Display",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      },
+      "description": "Report missing background initialization to HA. Requires the Amazon Extras recovery automation and this device in its mapping. HA may briefly bring KS forward, then return to your TV app."
+    }
+  ],
+  "groups": [
+    {
+      "title": "Quick controls"
+    },
+    {
+      "title": "Save picker"
+    },
+    {
+      "title": "Load picker"
+    },
+    {
+      "title": "Device",
+      "readings": [
+        "text_sensor.microphone",
+        "text_sensor.assistant"
+      ]
+    },
+    {
+      "title": "Assist"
+    },
+    {
+      "title": "Audio"
+    },
+    {
+      "title": "FireTV Assist audio",
+      "readings": [
+        "text_sensor.audio_owner",
+        "text_sensor.tv_power",
+        "text_sensor.tv_evidence",
+        "text_sensor.reply_route",
+        "text_sensor.assist_tv_sensor",
+        "text_sensor.sendspin_audio",
+        "text_sensor.active_output",
+        "text_sensor.selected_output",
+        "text_sensor.audio_fallback"
+      ]
+    },
+    {
+      "title": "Clock"
+    },
+    {
+      "title": "Activity indicators"
+    },
+    {
+      "title": "Display",
+      "readings": [
+        "text_sensor.sleep_protection"
+      ]
+    },
+    {
+      "title": "Music display",
+      "readings": [
+        "text_sensor.music_display",
+        "text_sensor.media_status"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "id": "dismiss",
+      "title": "Dismiss popups"
+    },
+    {
+      "id": "previewClock",
+      "title": "Preview clock and indicators"
+    },
+    {
+      "id": "previewResponse",
+      "title": "Preview speech popup"
+    },
+    {
+      "id": "checkStatus",
+      "title": "Refresh microphone discovery"
+    },
+    {
+      "id": "initialize",
+      "title": "Initialize display overlays"
+    },
+    {
+      "id": "inspectDashboard",
+      "title": "Inspect dashboard readiness"
+    },
+    {
+      "id": "showMusic",
+      "title": "Show music display"
+    },
+    {
+      "id": "showPicker",
+      "title": "Show quick controls"
+    },
+    {
+      "id": "togglePicker",
+      "title": "Toggle quick controls"
+    }
+  ],
+  "buttons": [
+    {
+      "id": "pickerSave",
+      "title": "Save picker to Home Assistant",
+      "label": "Save picker",
+      "description": "Saves the current title and tiles using this device\u2019s name. Replaces its previous saved file.",
+      "group": "Save picker",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      }
+    },
+    {
+      "id": "pickerLoad",
+      "title": "Confirm selected configuration",
+      "label": "Confirm load",
+      "description": "Review the saved picker before replacing this unit\u2019s title and tiles.",
+      "group": "Load picker",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      }
+    },
+    {
+      "id": "captureOverlay",
+      "title": "Capture current overlay",
+      "label": "Capture now",
+      "group": "Overlay viewer",
+      "visibleWhen": {
+        "key": "deviceType",
+        "equals": "FireTV"
+      },
+      "description": "Capture native overlay buffers without navigation. Open http://DEVICE-IP:2327/overlay in a browser to view or download. Uses your KS Remote Admin password. Inline images are not supported by the KS settings UI."
+    }
+  ],
+  "icon": "icon.png"
+}

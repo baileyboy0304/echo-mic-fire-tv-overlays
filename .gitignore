@@ -1,0 +1,9 @@
+dist/
+build/
+__pycache__/
+*.pyc
+.env
+.env.*
+private/
+*.log
+vendor-mapping.txt

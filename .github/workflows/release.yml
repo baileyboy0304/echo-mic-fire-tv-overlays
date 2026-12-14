@@ -1,0 +1,48 @@
+name: Release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF_TYPE" = tag
+          gh release view "$GITHUB_REF_NAME"
+          python3 - <<'PY'
+          import json, os
+          expected = os.environ['GITHUB_REF_NAME'].removeprefix('v')
+          actual = json.load(open('kiosk-satellite-plugin.json'))['version']
+          assert actual == expected, 'Manifest version must match the release tag'
+          PY
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android build tools
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build
+        run: python3 tools/build.py --android-platform 35 --version "${GITHUB_REF_NAME#v}"
+      - name: Test built package
+        run: python3 tools/test.py
+      - name: Attach plugin assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$GITHUB_REF_NAME" \
+            dist/ks-amazon-extras-*.zip \
+            dist/ks-amazon-extras-*.zip.sha256 \
+            dist/kiosk-satellite-plugin.json \
+            companion/quick-controls/ks-quick-controls-0.1.0.apk \
+            companion/quick-controls/ks-quick-controls-0.1.0.apk.sha256 --clobber

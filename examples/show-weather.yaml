@@ -1,0 +1,17 @@
+alias: Amazon Extras - Show weather
+description: Open an existing weather view on one paired display.
+triggers:
+  - trigger: conversation
+    command:
+      - "show [me] the weather"
+conditions: []
+actions:
+  - event: ks_visual_popup
+    event_data:
+      target: assist_satellite.example_cube
+      kind: dashboard
+      path: example-dashboard/weather
+      duration: 30
+      show_speech: false
+  - set_conversation_response: "Here is the weather dashboard."
+mode: restart

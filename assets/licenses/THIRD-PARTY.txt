@@ -1,0 +1,18 @@
+Samba storage dependencies
+
+jcifs-ng 2.1.10 — AgNO3 GmbH & Co. KG and contributors, LGPL 2.1 or later.
+Source: https://github.com/agno3/jcifs-ng/tree/jcifs-ng-2.1.10
+Complete unmodified source: vendor/jcifs-ng-2.1.10-sources.jar in the repository.
+License: jcifs-ng-LGPL-2.1.txt.
+
+Bouncy Castle bcprov-jdk18on 1.81 — The Legion of the Bouncy Castle Inc.
+License: BouncyCastle.html. Source: https://github.com/bcgit/bc-java/tree/r1rv81
+
+SLF4J API and no-op logger 1.7.36 — QOS.ch. MIT license: SLF4J.txt.
+Source: https://github.com/qos-ch/slf4j/tree/v_1.7.36
+
+Library sources are unmodified. R8 removes unused classes when packaging.
+The source repository includes build tools, dependency checksums, original
+libraries and jcifs-ng source. Recipients can replace or modify a dependency,
+rebuild and install their modified plugin using KS developer installation.
+See docs/build-and-submit.md for the build procedure.
