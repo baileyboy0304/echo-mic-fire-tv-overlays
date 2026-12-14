@@ -209,7 +209,7 @@ In **Quick controls**, set a title and add up to 16 tiles. Select existing HA en
 
 **From Home Assistant:** in the plugin's **Actions** section, choose **Configure Show quick controls**, enable **Expose to Home Assistant**, and save. This requires **ESPHome → Native entities** to be enabled in KS. Add the resulting button from the kiosk's ESPHome device to an HA dashboard. Pressing it opens the picker on that Fire TV. The same action can be assigned to a KS drawer shortcut or gesture.
 
-**From the Fire TV remote while watching another app:** install the [KS Quick Controls launcher](companion/quick-controls/README.md), then use a remote-button mapper such as Sidekick to assign a spare button/shortcut to the **KS Quick Controls** app. Press that button to open the picker over the current TV app; press it again to close it. The launcher APK and source are included in the release bundle.
+**From the Fire TV remote while watching another app:** install the [KS Quick Controls launcher](companion/quick-controls/README.md), then use a remote-button mapper such as Sidekick (https://www.amazon.com/gp/product/B0HNDLWBJM) to assign a spare button on a FireTV Voice Remote Pro to the **KS Quick Controls** app. Press that button to open the picker over the current TV app; press it again to close it. The launcher APK and source are included in the release bundle.
 
 ### Use the remote
 
