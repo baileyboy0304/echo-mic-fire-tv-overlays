@@ -13,8 +13,8 @@ Build first: controller tests compile against the SDK JAR generated in `dist`. T
 
 Build outputs:
 
-- `dist/ks-amazon-extras-1.3.31.zip` — installable plugin, not a source archive.
-- `dist/ks-amazon-extras-1.3.31.zip.sha256` — checksum.
+- `dist/ks-amazon-extras-1.3.32.zip` — installable plugin, not a source archive.
+- `dist/ks-amazon-extras-1.3.32.zip.sha256` — checksum.
 - `dist/kiosk-satellite-plugin.json` — release manifest, identical to the manifest inside the ZIP.
 - `dist/kiosk-plugin-sdk-1.jar` — local compile-time artifact; do not attach as a plugin release asset.
 
@@ -26,7 +26,7 @@ Publish this repository as `baileyboy0304/ks-amazon-extras`, public, with one pl
 
 1. Commit the complete source, documentation, screenshots, recognised LICENSE and workflows. Do not commit `dist`, generated `build` folders, local credentials, settings backups or test-device captures other than the reviewed generic documentation images.
 2. Confirm the Build and test workflow passes.
-3. Create a stable GitHub release with tag **v1.3.31**, matching the manifest version.
+3. Create a stable GitHub release with tag **v1.3.32**, matching the manifest version.
 4. The **Release** workflow builds, tests and attaches the ZIP, checksum and manifest using the GitHub Actions identity. Do not upload those assets by hand: KS and the store checker require Actions-uploaded release files.
 5. Verify the Release workflow succeeds and the three assets appear. The workflow can also be dispatched against an existing release tag.
 

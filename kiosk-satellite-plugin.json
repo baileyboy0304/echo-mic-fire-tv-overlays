@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "ks-amazon-extras",
   "name": "Kiosk Satellite Amazon Extras",
-  "version": "1.3.31",
+  "version": "1.3.32",
   "minAndroidSdk": 26,
   "minAppVersion": "2026.10.42",
   "entryClass": "io.github.baileyboy0304.ksextras.AmazonExtras",

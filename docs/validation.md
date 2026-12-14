@@ -1,4 +1,8 @@
-# Release validation — 1.3.31
+# Release validation
+
+## Documentation release 1.3.32
+
+Version 1.3.32 includes README changes describing the supported setups and remote-button mapping. The runtime implementation is unchanged from 1.3.31; only version metadata differs. The hardware checks below were performed with 1.3.31. Each release workflow builds and runs the regression suite again.
 
 ## Local checks — 14 December 2026
 
@@ -29,4 +33,4 @@ The weather conversation/overlay, both webcam views with advancing video frames,
 
 ## Publication checks
 
-The intended public repository was not accessible during this audit. The public-repository, GitHub Actions uploader, stable-release and store-owner checks require a published repository/release. Run the online checker after publication using [Build and submit](build-and-submit.md). Local validation is not store approval.
+The published 1.3.31 release passed all official online submission checks on 14 December 2026. Run the online checker for each subsequent release using [Build and submit](build-and-submit.md). Passing automated checks is not store approval.
