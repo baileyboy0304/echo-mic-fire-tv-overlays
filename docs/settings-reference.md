@@ -48,7 +48,7 @@ Settings are saved per device. The same release serves both device types. Entity
 | Room temperature dashboard (`temperatureDashboard`) | `"kiosk-satellite/thermostat"` | One HA view accepting a room or entity in the popup data. Legacy temperature events use this view. |
 | Image dashboard (`imageDashboard`) | `"kiosk-satellite/image"` | HA view accepting an image URL and title. Legacy image events use this view. |
 | TV dashboard route (`tvDashboard`) | `"kiosk-satellite/tv"` | Touch-display TV route: opens the native KS app launcher on Echo Dot/Portal displays. Fire TV ignores this route and uses its own Home screen. |
-| Recover overlays through Home Assistant (`haOverlayRecovery`) | `false` | Report missing background initialization to HA. Requires the Amazon Extras recovery automation and this device in its mapping. HA may briefly bring KS forward, then return to your TV app. **FireTV only.** |
+| Recover overlays through Home Assistant (`haOverlayRecovery`) | `false` | Report missing background initialization to HA. Requires the Echo Mic and Fire TV Overlays recovery automation and this device in its mapping. HA may briefly bring KS forward, then return to your TV app. **FireTV only.** |
 
 ## Assist
 
@@ -101,12 +101,12 @@ Settings are saved per device. The same release serves both device types. Entity
 
 Actions can be assigned to KS gestures, drawer shortcuts or exposed Home Assistant buttons. The plugin settings action row configures that exposure; it is not itself a run button.
 
-- **Dismiss popups** — `ks://plugin/ks-amazon-extras/dismiss`
-- **Preview clock and indicators** — `ks://plugin/ks-amazon-extras/previewClock`
-- **Preview speech popup** — `ks://plugin/ks-amazon-extras/previewResponse`
-- **Refresh microphone discovery** — `ks://plugin/ks-amazon-extras/checkStatus`
-- **Initialize display overlays** — `ks://plugin/ks-amazon-extras/initialize`
-- **Inspect dashboard readiness** — `ks://plugin/ks-amazon-extras/inspectDashboard`
-- **Show music display** — `ks://plugin/ks-amazon-extras/showMusic`
-- **Show quick controls** — `ks://plugin/ks-amazon-extras/showPicker`
-- **Toggle quick controls** — `ks://plugin/ks-amazon-extras/togglePicker`
+- **Dismiss popups** — `ks://plugin/echo-mic-fire-tv-overlays/dismiss`
+- **Preview clock and indicators** — `ks://plugin/echo-mic-fire-tv-overlays/previewClock`
+- **Preview speech popup** — `ks://plugin/echo-mic-fire-tv-overlays/previewResponse`
+- **Refresh microphone discovery** — `ks://plugin/echo-mic-fire-tv-overlays/checkStatus`
+- **Initialize display overlays** — `ks://plugin/echo-mic-fire-tv-overlays/initialize`
+- **Inspect dashboard readiness** — `ks://plugin/echo-mic-fire-tv-overlays/inspectDashboard`
+- **Show music display** — `ks://plugin/echo-mic-fire-tv-overlays/showMusic`
+- **Show quick controls** — `ks://plugin/echo-mic-fire-tv-overlays/showPicker`
+- **Toggle quick controls** — `ks://plugin/echo-mic-fire-tv-overlays/togglePicker`

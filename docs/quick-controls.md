@@ -12,13 +12,13 @@ FireTV mode offers up to 16 tiles. Open plugin settings, set **Picker title**, a
 
 ### From Home Assistant or a KS shortcut
 
-Open **Amazon Extras → Actions → Configure Show quick controls**, enable **Expose to Home Assistant**, and save. This requires **ESPHome → Native entities** to be enabled in KS. Add the resulting button from the kiosk's ESPHome device to an HA dashboard and press it to open the picker on the paired Fire TV. The action can also be assigned to the KS drawer or a gesture.
+Open **Echo Mic and Fire TV Overlays → Actions → Configure Show quick controls**, enable **Expose to Home Assistant**, and save. This requires **ESPHome → Native entities** to be enabled in KS. Add the resulting button from the kiosk's ESPHome device to an HA dashboard and press it to open the picker on the paired Fire TV. The action can also be assigned to the KS drawer or a gesture.
 
-The action links are `ks://plugin/ks-amazon-extras/showPicker` and `ks://plugin/ks-amazon-extras/togglePicker`.
+The action links are `ks://plugin/echo-mic-fire-tv-overlays/showPicker` and `ks://plugin/echo-mic-fire-tv-overlays/togglePicker`.
 
 ### From a Fire TV remote button
 
-Install the bundled [KS Quick Controls launcher](../companion/quick-controls/README.md), then map a spare remote button or shortcut to launch **KS Quick Controls**, using a mapper such as Sidekick. Pressing that shortcut opens the picker over the current TV app; pressing it again closes it.
+Install the bundled [Overlay Quick Controls launcher](../companion/quick-controls/README.md), then map a spare remote button or shortcut to launch **Overlay Quick Controls**, using a mapper such as Sidekick. Pressing that shortcut opens the picker over the current TV app; pressing it again closes it.
 
 ### Navigate
 

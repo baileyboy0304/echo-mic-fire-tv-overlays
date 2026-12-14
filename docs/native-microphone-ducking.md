@@ -1,6 +1,6 @@
 # Native microphone ducking
 
-For Echo Dot-paired displays, Amazon Extras discovers a binary sensor ending in
+For Echo Dot-paired displays, Echo Mic and Fire TV Overlays discovers a binary sensor ending in
 `_native_voice_interaction` on the selected microphone's HA device. Compatible
 Echo Dot Assist exposes this only in native voice mode.
 

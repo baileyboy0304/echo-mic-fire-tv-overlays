@@ -1,5 +1,11 @@
 # Release validation
 
+## Identity update 1.3.33
+
+Version 1.3.33 adopts the name **Echo Mic and Fire TV Overlays** and the final plugin ID `echo-mic-fire-tv-overlays`. Plugin actions, settings transfer, overlay initialization events and the entry class use the new identity. The companion launcher is rebuilt as **Overlay Quick Controls 0.1.1** using its existing signing certificate and application ID.
+
+The build and regression suite checks the new manifest identity, entry-class source, runtime branding and launcher text, alongside the existing behavioral tests. Hardware observations below describe the previously tested runtime; the renamed plugin has not been deployed to those devices as part of publication.
+
 ## Documentation release 1.3.32
 
 Version 1.3.32 includes README changes describing the supported setups and remote-button mapping. The runtime implementation is unchanged from 1.3.31; only version metadata differs. The hardware checks below were performed with 1.3.31. Each release workflow builds and runs the regression suite again.
@@ -27,7 +33,7 @@ Version 1.3.31 was installed and checked on a Fire TV Cube running KS 2026.12.12
 - An HA Assist conversation request generated a weather forecast and displayed the targeted weather overlay. This API test validates conversation routing and visuals, not acoustic playback or wake-word recognition.
 - The viewer page served successfully with its Refresh and Download controls. A full browser/playback interaction test was not repeated for this capture-gate-only update.
 
-The same Fire TV Cube was subsequently upgraded to the latest official KS release, **2026.12.17**, on 14 December 2026. The APK digest matched the upstream release and its signing certificate matched the installed app. Amazon Extras 1.3.31 retained its checksum and settings and initialized successfully after the upgrade.
+The same Fire TV Cube was subsequently upgraded to the latest official KS release, **2026.12.17**, on 14 December 2026. The APK digest matched the upstream release and its signing certificate matched the installed app. Echo Mic and Fire TV Overlays 1.3.31 retained its checksum and settings and initialized successfully after the upgrade.
 
 The weather conversation/overlay, both webcam views with advancing video frames, preparation-capture failures, immutable capture metadata and PNG hashes, D-pad picker navigation, Back handling and clock checks all passed again on KS 2026.12.17. FireTV Assist remained the audio owner. Capture authentication and viewer HTTP availability also passed. No compatibility fix was required.
 

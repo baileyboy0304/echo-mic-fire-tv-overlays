@@ -2,7 +2,7 @@
 
 ## Initial setup
 
-Open the signed-in Home Assistant dashboard in KS once after installing the plugin. Amazon Extras uses the browser address reported by KS, including its local secure-context proxy when enabled.
+Open the signed-in Home Assistant dashboard in KS once after installing the plugin. Echo Mic and Fire TV Overlays uses the browser address reported by KS, including its local secure-context proxy when enabled.
 
 Dashboard fields must reference existing Home Assistant views. Select a view in **Display > Keep dashboard ready** to preload it.
 

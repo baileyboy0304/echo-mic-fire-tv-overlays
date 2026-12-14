@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.33 - Plugin identity update
+
+- Rename the plugin to Echo Mic and Fire TV Overlays, with plugin ID `echo-mic-fire-tv-overlays`.
+- Update repository links, settings, actions, examples and runtime references to the new identity.
+- Rename and rebuild the companion launcher as Overlay Quick Controls 0.1.1.
+
+
 ## 1.3.32 - Documentation update
 
 - Clarify supported Amazon voice-assistant setups and Fire TV overlay behavior.

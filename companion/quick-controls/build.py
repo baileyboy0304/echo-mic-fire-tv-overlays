@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory() as tmp:
         for p in dex.glob('*.dex'):z.write(p,p.name)
     aligned=work/'aligned.apk'
     run(exe(bt,'zipalign'),'-f','4',unsigned,aligned)
-    apk=out/'ks-quick-controls-0.1.0.apk'
+    apk=out/'overlay-quick-controls-0.1.1.apk'
     run(exe(bt,'apksigner',True),'sign','--ks',Path(args.keystore).resolve(),'--ks-key-alias',args.alias,'--ks-pass','env:KS_PICKER_SIGNING_PASSWORD','--out',apk,aligned)
     run(exe(bt,'apksigner',True),'verify','--verbose','--print-certs',apk)
     apk.with_suffix('.apk.sha256').write_text(hashlib.sha256(apk.read_bytes()).hexdigest()+'  '+apk.name+'\n')

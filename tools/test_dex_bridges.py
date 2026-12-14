@@ -23,7 +23,7 @@ def verify(package):
         types=[strings[u32(u32(68)+4*i)] for i in range(u32(64))]
         for i in range(u32(96)):
             entry=u32(100)+32*i
-            if types[u32(entry)]!='Lio/github/baileyboy0304/ksextras/AmazonExtras$DashboardBridge;':continue
+            if types[u32(entry)]!='Lio/github/baileyboy0304/ksextras/EchoMicFireTvOverlays$DashboardBridge;':continue
             directory=u32(entry+20)
             assert directory,'DashboardBridge has no runtime annotations'
             offset=directory+16+8*u32(directory+4)

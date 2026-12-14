@@ -8,7 +8,7 @@ On some background-only KS restarts the plugin cannot obtain its Android context
 {
   "event_type": "ks_overlay_initialization",
   "data": {
-    "plugin_id": "ks-amazon-extras",
+    "plugin_id": "echo-mic-fire-tv-overlays",
     "plugin_version": "1.3.31",
     "satellite": "assist_satellite.example_cube",
     "session_id": "unique-plugin-session",
@@ -29,6 +29,6 @@ This release supplies the event contract, not an automatically installed HA reco
 5. Record the attempt before invoking `bringToFront`; verify ready afterward. Let the plugin return to the previous app via Run KS in background.
 6. Stop retrying and notify the administrator after the failure limit. Reset only after verified recovery or explicit action.
 
-Use the standard authenticated API on port 2324: `POST /api/login`, then `POST /api/commands/getPluginReadings` with `{"id":"ks-amazon-extras"}` and, if needed, `POST /api/commands/bringToFront` with `{}`. Keep credentials in HA secrets, and avoid storing token-bearing automation traces.
+Use the standard authenticated API on port 2324: `POST /api/login`, then `POST /api/commands/getPluginReadings` with `{"id":"echo-mic-fire-tv-overlays"}` and, if needed, `POST /api/commands/bringToFront` with `{}`. Keep credentials in HA secrets, and avoid storing token-bearing automation traces.
 
 Foreground recovery can briefly display KS or pause a streaming app. It does not alter resolution, audio ownership, volume, TV power or sleep policy. Leave the option off until your recovery automation is installed and tested.

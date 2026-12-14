@@ -143,7 +143,7 @@ public final class QuickPicker {
         WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,
         PixelFormat.TRANSLUCENT);
     lp.gravity = Gravity.CENTER;
-    lp.setTitle("KS Quick Controls");
+    lp.setTitle("Overlay Quick Controls");
     try {
       render(); windows.addView(root, lp); root.requestFocus();
       resetIdle(); listener.status("Picker open: " + tiles.size() + " tiles", false);
@@ -306,7 +306,7 @@ public final class QuickPicker {
     FrameLayout.LayoutParams outer = new FrameLayout.LayoutParams(width, -2, Gravity.CENTER);
     root.addView(panel, outer);
     TextView heading = text(title, 25, Color.WHITE); heading.setPadding(0,0,0,dp(12)); panel.addView(heading);
-    if (tiles.isEmpty()) panel.addView(text("Add tiles in KS → Plugins → Amazon Extras → Quick controls", 18, Color.WHITE));
+    if (tiles.isEmpty()) panel.addView(text("Add tiles in KS → Plugins → Echo Mic and Fire TV Overlays → Quick controls", 18, Color.WHITE));
     scroll = new HorizontalScrollView(context);
     scroll.setHorizontalScrollBarEnabled(false); scroll.setSmoothScrollingEnabled(true);
     scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);

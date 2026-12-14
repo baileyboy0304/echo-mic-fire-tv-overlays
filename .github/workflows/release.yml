@@ -41,8 +41,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release upload "$GITHUB_REF_NAME" \
-            dist/ks-amazon-extras-*.zip \
-            dist/ks-amazon-extras-*.zip.sha256 \
+            dist/echo-mic-fire-tv-overlays-*.zip \
+            dist/echo-mic-fire-tv-overlays-*.zip.sha256 \
             dist/kiosk-satellite-plugin.json \
-            companion/quick-controls/ks-quick-controls-0.1.0.apk \
-            companion/quick-controls/ks-quick-controls-0.1.0.apk.sha256 --clobber
+            companion/quick-controls/overlay-quick-controls-0.1.1.apk \
+            companion/quick-controls/overlay-quick-controls-0.1.1.apk.sha256 --clobber

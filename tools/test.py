@@ -15,13 +15,19 @@ validate_manifest(manifest)
 keys={s['key'] for s in manifest['settings']}
 assert not keys.intersection({'modeEntity','target','assistantEntity','boilerEntity','tideEntity','knowledgeImages','imageScript','tvReplyMode','cubeSpeakerVolume'})
 assert next(s for s in manifest['settings'] if s['key']=='activityIndicators')['maxItems']==3
-assert manifest['id']=='ks-amazon-extras'
+assert manifest['id']=='echo-mic-fire-tv-overlays'
+assert manifest['name']=='Echo Mic and Fire TV Overlays'
+assert (root/'src'/Path(*manifest['entryClass'].split('.'))).with_suffix('.java').is_file()
 tile_setting=next(s for s in manifest['settings'] if s['key']=='pickerTiles')
 def holds_action(s):return s['type']=='action' or any(holds_action(f) for f in s.get('fields',[]))
 assert not holds_action(tile_setting), 'Native config loading requires an unprotected tile list'
 assert 'Action' not in next(f for f in tile_setting['fields'] if f['key']=='kind')['options']
 assert 'shizuku' not in manifest['capabilities']
 source='\n'.join(p.read_text(encoding='utf-8') for folder in ['src','assets'] for p in (root/folder).rglob('*') if p.is_file() and p.suffix in {'.java','.js','.html','.css','.txt'})
+assert not re.search(r'amazon[ _-]?extras',source,re.I), 'Retired plugin identity remains in runtime code'
+launcher_source=(root/'companion/quick-controls/src/com/mph1970/ks/pickercontrol/MainActivity.java').read_text(encoding='utf-8')
+assert manifest['name'] in launcher_source
+assert not re.search(r'amazon[ _-]?extras',launcher_source,re.I)
 assert not re.search(r'192\.168\.1\.|ks_portal_ecosystem|sensor\.lyme_regis|view_assist\.|vaca_vision\.',source)
 assert 'popup.html' in [p.name for p in (root/'assets').iterdir()]
 java_home=os.environ.get('JAVA_HOME')

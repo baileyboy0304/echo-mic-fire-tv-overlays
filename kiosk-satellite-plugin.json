@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "apiVersion": 1,
-  "id": "ks-amazon-extras",
-  "name": "Kiosk Satellite Amazon Extras",
-  "version": "1.3.32",
+  "id": "echo-mic-fire-tv-overlays",
+  "name": "Echo Mic and Fire TV Overlays",
+  "version": "1.3.33",
   "minAndroidSdk": 26,
   "minAppVersion": "2026.10.42",
-  "entryClass": "io.github.baileyboy0304.ksextras.AmazonExtras",
-  "description": "Clock, activity indicators, external Assist replies, dashboard overlays and remote quick controls for Fire TV and Echo Dot-paired displays.",
+  "entryClass": "io.github.baileyboy0304.ksextras.EchoMicFireTvOverlays",
+  "description": "Connects microphones on devices such as Echo Dot and Fire TV Cube, running Echo Dot Assist, to Kiosk Satellite. On Fire TV Cube, adds dashboards, a clock, activity indicators and quick controls as overlays over the TV app currently playing.",
   "author": "baileyboy0304",
   "license": "Apache-2.0",
   "capabilities": [
@@ -618,7 +618,7 @@
         "key": "deviceType",
         "equals": "FireTV"
       },
-      "description": "Report missing background initialization to HA. Requires the Amazon Extras recovery automation and this device in its mapping. HA may briefly bring KS forward, then return to your TV app."
+      "description": "Report missing background initialization to HA. Requires the Echo Mic and Fire TV Overlays recovery automation and this device in its mapping. HA may briefly bring KS forward, then return to your TV app."
     }
   ],
   "groups": [

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def run():
-    source = (ROOT / 'src/io/github/baileyboy0304/ksextras/AmazonExtras.java').read_text(encoding='utf-8')
+    source = (ROOT / 'src/io/github/baileyboy0304/ksextras/EchoMicFireTvOverlays.java').read_text(encoding='utf-8')
     start = source.index('  private OverlayCapture.Scene captureScene() {')
     end = source.index('\n  private void showSurface(', start)
     method = source[start:end]

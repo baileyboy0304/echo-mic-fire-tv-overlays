@@ -17,7 +17,7 @@ public final class MainActivity extends Activity {
       sendOrderedBroadcast(toggle, null, new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent intent) {
           if (getResultCode() != 1) Toast.makeText(app,
-              "Open KS once and enable Amazon Extras Quick Controls, then try again.", Toast.LENGTH_LONG).show();
+              "Open KS once and enable Echo Mic and Fire TV Overlays Quick Controls, then try again.", Toast.LENGTH_LONG).show();
         }
       }, null, 0, null, null);
     } finally {

@@ -16,7 +16,7 @@ import me.jxl.kiosk.plugins.*;
 import org.json.*;
 
 /** Local, credential-free visual companion. All HA access uses KS's authenticated host. */
-public class AmazonExtras implements KioskPlugin {
+public class EchoMicFireTvOverlays implements KioskPlugin {
   private PluginHost host;
   private QuickPicker picker;
   private PickerControls pickerControls;
@@ -1074,7 +1074,7 @@ public class AmazonExtras implements KioskPlugin {
                 android.graphics.PixelFormat.TRANSLUCENT);
         lp.gravity = Gravity.TOP | Gravity.LEFT;
         lp.alpha = 0f;
-        lp.setTitle("KS Amazon Extras: dashboard cache");
+        lp.setTitle("Echo Mic and Fire TV Overlays: dashboard cache");
         windows.addView(parking, lp);
         dashboardParking = parking;
       }
@@ -1165,7 +1165,7 @@ public class AmazonExtras implements KioskPlugin {
     if (ha.isEmpty()) ha = str(state.get("startUrl"));
     if (appContext == null) return DashboardOrigin.select(ha, str(state.get("currentUrl")), "", "");
     android.content.SharedPreferences prefs = appContext.getSharedPreferences(
-        "ks_amazon_extras_dashboard_origin", Context.MODE_PRIVATE);
+        "echo_mic_fire_tv_overlays_dashboard_origin", Context.MODE_PRIVATE);
     String origin = DashboardOrigin.select(ha, str(state.get("currentUrl")),
         prefs.getString("ha", ""), prefs.getString("browser", ""));
     if (!origin.isEmpty() && (!origin.equals(prefs.getString("browser", ""))
@@ -1803,7 +1803,7 @@ public class AmazonExtras implements KioskPlugin {
               WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
               flags,
               android.graphics.PixelFormat.TRANSLUCENT);
-      lp.setTitle("KS Amazon Extras: " + key);
+      lp.setTitle("Echo Mic and Fire TV Overlays: " + key);
       lp.gravity =
           OverlaySpec.TOP_RIGHT.equals(surface.spec.anchor())
               ? Gravity.TOP | Gravity.RIGHT
@@ -2197,7 +2197,7 @@ public class AmazonExtras implements KioskPlugin {
   private Runnable duckGuard;
 
   private void audioTrace(String event) {
-    android.util.Log.i("AmazonExtrasAudio", event + "; state=" + voiceState
+    android.util.Log.i("EchoMicFireTvOverlaysAudio", event + "; state=" + voiceState
         + "; watching=" + voiceWatching + "; completed=" + voiceTurn.completed()
         + "; pending=" + replyPending + "; player=" + (replyPlayer != null));
   }
@@ -2245,7 +2245,7 @@ public class AmazonExtras implements KioskPlugin {
   private void initializeMusicDuck() {
     if (musicDuck != null || appContext == null || isTv()) return;
     final android.content.SharedPreferences prefs = appContext.getSharedPreferences(
-        "ks_amazon_extras_duck_v1", Context.MODE_PRIVATE);
+        "echo_mic_fire_tv_overlays_duck_v1", Context.MODE_PRIVATE);
     musicDuck = new MusicDuck(new MusicDuck.Store() {
       public MusicDuck.Record load() {
         try {
@@ -2483,7 +2483,7 @@ public class AmazonExtras implements KioskPlugin {
                 imageConnection = connection;
                 connection.setConnectTimeout(8000);
                 connection.setReadTimeout(10000);
-                connection.setRequestProperty("User-Agent", "KioskSatelliteAmazonExtras/1.0");
+                connection.setRequestProperty("User-Agent", "EchoMicFireTVOverlays/1.0");
                 ByteArrayOutputStream buffer = new ByteArrayOutputStream();
                 try (InputStream in = connection.getInputStream()) {
                   byte[] bytes = new byte[8192];
@@ -2786,7 +2786,7 @@ public class AmazonExtras implements KioskPlugin {
     boolean enabled=Boolean.TRUE.equals(settings.get("haOverlayRecovery"))&&flag("runInBackground")&&!setting("satellite").isEmpty();
     if(!overlayInitialization.due(android.os.SystemClock.uptimeMillis(),enabled,state))return;
     host.haCall(m("type","fire_event","event_type","ks_overlay_initialization","event_data",
-        m("plugin_id","ks-amazon-extras","plugin_version",PluginVersion.VERSION,"satellite",setting("satellite"),
+        m("plugin_id","echo-mic-fire-tv-overlays","plugin_version",PluginVersion.VERSION,"satellite",setting("satellite"),
           "session_id",overlaySession,"state",state,"issued_at",java.time.Instant.now().toString())),
         (ok,data,error)->{if(!ok&&running)host.log("Overlay recovery event could not reach HA; will retry on next health interval");});
   }
@@ -2952,7 +2952,7 @@ public class AmazonExtras implements KioskPlugin {
             (android.os.PowerManager) appContext.getSystemService(Context.POWER_SERVICE);
         displayWakeLock =
             power.newWakeLock(
-                android.os.PowerManager.SCREEN_BRIGHT_WAKE_LOCK, "KS:AmazonExtrasDisplay");
+                android.os.PowerManager.SCREEN_BRIGHT_WAKE_LOCK, "KS:EchoMicFireTvOverlaysDisplay");
         displayWakeLock.setReferenceCounted(false);
       }
       long now = android.os.SystemClock.elapsedRealtime();

@@ -1,6 +1,8 @@
-# Kiosk Satellite Amazon Extras
+# Echo Mic and Fire TV Overlays
 
-This plugin provides support for Kiosk Satellite devices using Amazon products for the voice assistant e.g. A Meta Portal+ plus with an Echo Dot running Echo Dot Assist, or an unlocked Fire TV cube, running Echo Dot Assist and KS.  Whatever is supported in KS can be displayed on the product display; Clock and activity overlays, visual Assist responses, music dashboards and quick controls.  The aim is to provide the audio capability of an Amazon voice assistant with the convenience and flexiblity of the brilliant Kiosk Satellite.  On Fire TV, the dashboards are shown as temporary overlays on top of the FireTV picture, no matter what is being displayed at the time.  
+Connects the microphones of devices such as Echo Dot and Fire TV Cube, running **Echo Dot Assist**, to **Kiosk Satellite**—so you can use an external microphone for voice requests while KS provides the display.
+
+On Fire TV Cube, it also displays dashboards, a clock, activity indicators and quick controls as overlays over the TV app currently playing.
 
 One plugin package supports both configurations. Select the device type, pair its Home Assistant microphone entity, and enable the features you want. Settings are local to each display.
 
@@ -36,11 +38,11 @@ Other HA Assist microphones may work if they expose the same satellite, assistan
 
 ## Installation
 
-[![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=baileyboy0304/ks-amazon-extras)
+[![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=baileyboy0304/echo-mic-fire-tv-overlays)
 
 1. Open **Settings → Plugin Manager** and enable plugins.
-2. Choose **Add plugin**, enter `https://github.com/baileyboy0304/ks-amazon-extras`, and select **Preview**.
-3. Review the details, choose **Trust and install**, then enable **Kiosk Satellite Amazon Extras** from its entry row.
+2. Choose **Add plugin**, enter `https://github.com/baileyboy0304/echo-mic-fire-tv-overlays`, and select **Preview**.
+3. Review the details, choose **Trust and install**, then enable **Echo Mic and Fire TV Overlays** from its entry row.
 
 The install button requires a published GitHub Actions release. Community directory availability follows approval by the Kiosk Satellite maintainers. For local development, use **Plugin Manager → Developer Tools → Install from ZIP** with the built plugin ZIP.
 
@@ -82,7 +84,7 @@ Install the plugin in KS **on the Fire TV**. FireTV Assist continues to own the 
 
 ![Fire TV audio ownership controls](docs/screenshots/firetv-audio.jpg)
 
-Choose **Auto**, **Cube speaker** or **TV** in FireTV Assist itself. Amazon Extras reads Assist's detected TV state, evidence and selected/active audio outputs; it does not run a second CEC detector. Missing or unavailable state stays **Unknown**. These readings are diagnostics, not commands to turn the TV on or change its volume.
+Choose **Auto**, **Cube speaker** or **TV** in FireTV Assist itself. Echo Mic and Fire TV Overlays reads Assist's detected TV state, evidence and selected/active audio outputs; it does not run a second CEC detector. Missing or unavailable state stays **Unknown**. These readings are diagnostics, not commands to turn the TV on or change its volume.
 
 Keep **KS local Sendspin disabled** when FireTV Assist supplies the same music. Select the Assist player or its Music Assistant group as **Music playback entity** so the visuals follow its playback state.
 
@@ -100,7 +102,7 @@ adb -s FIRE_TV_IP:5555 shell appops set me.jxl.kiosk_satellite SYSTEM_ALERT_WIND
 adb -s FIRE_TV_IP:5555 shell appops get me.jxl.kiosk_satellite SYSTEM_ALERT_WINDOW
 ```
 
-The last command should report **allow**. Open KS once, then return to your TV app. Enable **Show clock** in Amazon Extras to display the clock. See Amazon's [ADB connection guide](https://developer.amazon.com/docs/fire-tv/connecting-adb-to-device) for computer setup.
+The last command should report **allow**. Open KS once, then return to your TV app. Enable **Show clock** in Echo Mic and Fire TV Overlays to display the clock. See Amazon's [ADB connection guide](https://developer.amazon.com/docs/fire-tv/connecting-adb-to-device) for computer setup.
 
 ### Music display
 
@@ -144,7 +146,7 @@ Use a binary entity whose meaning is reliable for your installation. The plugin 
 
 ## Dashboard popups and HA automations
 
-Amazon Extras displays your HA views; it does not create those views or install voice phrases. The supplied [example automation](examples/show-weather.yaml) demonstrates a conversation trigger and a targeted popup. Replace its example satellite and path with your own.
+Echo Mic and Fire TV Overlays displays your HA views; it does not create those views or install voice phrases. The supplied [example automation](examples/show-weather.yaml) demonstrates a conversation trigger and a targeted popup. Replace its example satellite and path with your own.
 
 ```yaml
 action: # inside an automation
@@ -209,7 +211,7 @@ In **Quick controls**, set a title and add up to 16 tiles. Select existing HA en
 
 **From Home Assistant:** in the plugin's **Actions** section, choose **Configure Show quick controls**, enable **Expose to Home Assistant**, and save. This requires **ESPHome → Native entities** to be enabled in KS. Add the resulting button from the kiosk's ESPHome device to an HA dashboard. Pressing it opens the picker on that Fire TV. The same action can be assigned to a KS drawer shortcut or gesture.
 
-**From the Fire TV remote while watching another app:** install the [KS Quick Controls launcher](companion/quick-controls/README.md), then use a remote-button mapper such as Sidekick (https://www.amazon.com/gp/product/B0HNDLWBJM) to assign a spare button on a FireTV Voice Remote Pro to the **KS Quick Controls** app. Press that button to open the picker over the current TV app; press it again to close it. The launcher APK and source are included in the release bundle.
+**From the Fire TV remote while watching another app:** install the [Overlay Quick Controls launcher](companion/quick-controls/README.md), then use a remote-button mapper such as Sidekick (https://www.amazon.com/gp/product/B0HNDLWBJM) to assign a spare button on a FireTV Voice Remote Pro to the **Overlay Quick Controls** app. Press that button to open the picker over the current TV app; press it again to close it. The launcher APK and source are included in the release bundle.
 
 ### Use the remote
 

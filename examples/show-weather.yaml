@@ -1,4 +1,4 @@
-alias: Amazon Extras - Show weather
+alias: Echo Mic and Fire TV Overlays - Show weather
 description: Open an existing weather view on one paired display.
 triggers:
   - trigger: conversation

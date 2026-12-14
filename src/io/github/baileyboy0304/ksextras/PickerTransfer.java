@@ -42,14 +42,14 @@ final class PickerTransfer implements AutoCloseable {
         else if("/storage".equals(request[1]))output=storage.operate("list",PickerStorage.method(plugin.getJSONObject("values")),"",null);
         else if("/storage-method".equals(request[1])){
           String method=PickerStorage.method(new JSONObject().put("pickerStorageMethod",input.getString("method")));
-          remote("/api/commands/configurePlugin",new JSONObject().put("id","ks-amazon-extras").put("patch",true).put("values",new JSONObject().put("pickerStorageMethod",method)),auth);
+          remote("/api/commands/configurePlugin",new JSONObject().put("id","echo-mic-fire-tv-overlays").put("patch",true).put("values",new JSONObject().put("pickerStorageMethod",method)),auth);
           output=new JSONObject().put("ok",true).put("method",method);
         }
         else if("/save-ha".equals(request[1]))output=storage.operate("save",PickerStorage.method(plugin.getJSONObject("values")),"",deviceExport(plugin,auth));
         else if("/load-ha".equals(request[1]))output=storage.operate("load",PickerStorage.method(plugin.getJSONObject("values")),input.getString("filename"),null);
         else if("/import".equals(request[1])){
           JSONObject values=validate(input);
-          remote("/api/commands/configurePlugin",new JSONObject().put("id","ks-amazon-extras").put("patch",true).put("values",values),auth);
+          remote("/api/commands/configurePlugin",new JSONObject().put("id","echo-mic-fire-tv-overlays").put("patch",true).put("values",values),auth);
           JSONObject actual=export(current(auth));
           if(!convert(actual.getJSONObject("settings")).equals(convert(values)))throw new IOException("Import readback differs; check settings");
           output=new JSONObject().put("ok",true).put("tiles",values.getJSONArray("pickerTiles").length());
@@ -67,14 +67,14 @@ final class PickerTransfer implements AutoCloseable {
       if(result.has("ok")&&!result.optBoolean("ok"))throw new IOException("KS rejected this settings update");return result;
     }finally{c.disconnect();}
   }
-  private static JSONObject current(String auth)throws Exception{JSONArray plugins=remote("/api/commands/getPluginState",new JSONObject(),auth).getJSONObject("data").getJSONArray("plugins");for(int i=0;i<plugins.length();i++)if("ks-amazon-extras".equals(plugins.getJSONObject(i).optString("id")))return plugins.getJSONObject(i);throw new IOException("Amazon Extras is not installed");}
+  private static JSONObject current(String auth)throws Exception{JSONArray plugins=remote("/api/commands/getPluginState",new JSONObject(),auth).getJSONObject("data").getJSONArray("plugins");for(int i=0;i<plugins.length();i++)if("echo-mic-fire-tv-overlays".equals(plugins.getJSONObject(i).optString("id")))return plugins.getJSONObject(i);throw new IOException("Echo Mic and Fire TV Overlays is not installed");}
   private static JSONObject export(JSONObject plugin)throws JSONException{JSONObject saved=plugin.getJSONObject("values");return new JSONObject().put("format","ks-quick-controls").put("version",1).put("pluginVersion",plugin.optString("version")).put("settings",new JSONObject().put("pickerTitle",saved.optString("pickerTitle","Quick controls")).put("pickerTiles",saved.optJSONArray("pickerTiles")==null?new JSONArray():saved.getJSONArray("pickerTiles")));}
   private static JSONObject deviceExport(JSONObject plugin,String auth)throws Exception{
     String name=remote("/api/commands/getDeviceInfo",new JSONObject(),auth).getJSONObject("data").getString("name");
     return export(plugin).put("deviceName",name).put("filename",PickerStorage.filename(name)).put("storageMethod",PickerStorage.method(plugin.getJSONObject("values")));
   }
   static JSONObject validate(JSONObject file)throws Exception{
-    if(!"ks-quick-controls".equals(file.optString("format"))||file.optInt("version")!=1)throw new IOException("Choose a supported KS Quick Controls export");
+    if(!"ks-quick-controls".equals(file.optString("format"))||file.optInt("version")!=1)throw new IOException("Choose a supported Overlay Quick Controls export");
     JSONObject values=file.getJSONObject("settings");String title=values.getString("pickerTitle");JSONArray rows=values.getJSONArray("pickerTiles");
     if(title.trim().isEmpty()||title.length()>160||rows.length()>16)throw new IOException("Use a title and no more than 16 tiles");
     // Older exports used a separate single-room field. Import it into the sole device list.

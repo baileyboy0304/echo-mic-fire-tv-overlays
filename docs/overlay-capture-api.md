@@ -2,7 +2,7 @@
 
 With **Device type = FireTV**, open `http://DEVICE-IP:2327/overlay`. Sign in with that device's **KS Remote Admin password**, then use **Refresh** and **Download screenshot**. The plugin settings also contain **Overlay viewer**, its address, **Capture now**, and the last capture result. The section and capture service are unavailable in Echo Dot/Portal mode; changing away from FireTV closes the listener and clears retained captures. KS currently has no embedded-image setting type, so the preview itself is in the browser viewer.
 
-This feature captures Amazon Extras' attached Fire TV overlay windows, including their separate Android video surfaces, clock, artwork and text. Transparent pixels outside the overlay are intentional. It does not capture the underlying TV app, KS Home, or a replacement WebView. No ADB, root, Shizuku or screen-recording permission is required for native overlay capture.
+This feature captures Echo Mic and Fire TV Overlays' attached Fire TV overlay windows, including their separate Android video surfaces, clock, artwork and text. Transparent pixels outside the overlay are intentional. It does not capture the underlying TV app, KS Home, or a replacement WebView. No ADB, root, Shizuku or screen-recording permission is required for native overlay capture.
 
 ## Authentication
 
@@ -94,7 +94,7 @@ HTTP failures: **401** missing/invalid KS session; **403** cross-origin request;
 
 ## Platform limits
 
-Native Fire TV overlays are the supported capture target. The universal plugin also installs on Portal/Echo Dot configurations, but the viewer settings are hidden and port 2327 is not opened in that mode. Native KS full-screen Now Playing is not an Amazon Extras overlay and is not captured by this API; select Custom dashboard for these overlay tests.
+Native Fire TV overlays are the supported capture target. The universal plugin also installs on Portal/Echo Dot configurations, but the viewer settings are hidden and port 2327 is not opened in that mode. Native KS full-screen Now Playing is not an Echo Mic and Fire TV Overlays overlay and is not captured by this API; select Custom dashboard for these overlay tests.
 
 Fire OS can leave retired Chromium surface objects with no queued buffer. These are recorded as excluded layers; completeness still requires a successfully copied native video surface for each visible video. Protected/unreadable layers and ambiguous composition are explicit failures. Uniform video is conservatively marked incomplete, even if a camera really happens to be showing a completely uniform frame.
 

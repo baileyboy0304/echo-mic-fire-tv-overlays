@@ -1,5 +1,11 @@
 # Compatibility and limitations
 
+## Earlier pre-listing installations
+
+Version 1.3.33 introduces the final plugin ID `echo-mic-fire-tv-overlays`. KS treats it as a separate plugin from versions 1.3.32 and earlier. Save the earlier plugin's settings, disable that installation, then configure and enable the renamed plugin. Settings are not automatically transferred between plugin IDs.
+
+Update any plugin action links or HA recovery mappings to the new ID. The `ks_visual_popup` event contract is unchanged. The companion launcher retains its Android application ID and signing certificate, so version 0.1.1 updates the existing launcher and preserves remote-button mappings.
+
 ## Supported configurations
 
 The same plugin package supports Android 8+ KS displays paired with Echo Dot Assist and Fire TV Cubes running FireTV Assist. Settings select behaviour. No separate Portal/Fire TV fork is needed.
