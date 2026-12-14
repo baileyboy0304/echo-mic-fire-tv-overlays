@@ -1,12 +1,12 @@
 # Kiosk Satellite Amazon Extras
 
-Clock and activity overlays, visual Assist responses, music dashboards and quick controls for **Fire TV** and **Echo Dot-paired Kiosk Satellite displays**.
+This plugin provides support for Kiosk Satellite devices using Amazon products for the voice assistant e.g. A Meta Portal+ plus with an Echo Dot running Echo Dot Assist, or an unlocked Fire TV cube, running Echo Dot Assist and KS.  Whatever is supported in KS can be displayed on the product display; Clock and activity overlays, visual Assist responses, music dashboards and quick controls.  The aim is to provide the audio capability of an Amazon voice assistant with the convenience and flexiblity of the brilliant Kiosk Satellite.
 
 One plugin package supports both configurations. Select the device type, pair its Home Assistant microphone entity, and enable the features you want. Settings are local to each display.
 
 ![Weather dashboard captured from the Fire TV overlay using demonstration data](docs/screenshots/firetv-weather.png)
 
-*Actual plugin capture with a sample Home Assistant dashboard. Weather values and indicator states in this guide are demonstration data. Dashboards are supplied by Home Assistant; the plugin does not install a weather provider or a dashboard collection.*
+*Actual plugin capture with a sample, very basic, Home Assistant dashboard.*
 
 ## What it does
 
